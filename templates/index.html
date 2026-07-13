@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OptiCrop | Smart Agricultural Production Optimization</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-seedling"></i>
+        <span>OptiCrop</span>
+    </div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#predict">Predict</a></li>
+    </ul>
+</nav>
+
+<header id="home" class="hero">
+
+<div class="hero-content">
+
+<h1>Smart Agricultural Production Optimization</h1>
+
+<p>
+AI Powered Crop Recommendation System using Machine Learning
+</p>
+
+<a href="#predict" class="hero-btn">
+Start Prediction
+</a>
+
+</div>
+
+</header>
+
+<section id="features" class="features">
+
+<h2>Why Choose OptiCrop?</h2>
+
+<div class="cards">
+
+<div class="card">
+<i class="fas fa-brain"></i>
+<h3>AI Powered</h3>
+<p>Random Forest Machine Learning Model</p>
+</div>
+
+<div class="card">
+<i class="fas fa-chart-line"></i>
+<h3>99% Accuracy</h3>
+<p>Highly Accurate Crop Recommendation</p>
+</div>
+
+<div class="card">
+<i class="fas fa-leaf"></i>
+<h3>Smart Farming</h3>
+<p>Better Yield Through Data Driven Decisions</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="predict" class="prediction-section">
+
+<div class="prediction-box">
+
+<h2>Crop Recommendation</h2>
+
+<form action="/predict" method="POST">
+
+<div class="grid">
+
+<input type="number" name="N" placeholder="Nitrogen (N)" required>
+
+<input type="number" name="P" placeholder="Phosphorus (P)" required>
+
+<input type="number" name="K" placeholder="Potassium (K)" required>
+
+<input type="number" step="any" name="temperature" placeholder="Temperature (°C)" required>
+
+<input type="number" step="any" name="humidity" placeholder="Humidity (%)" required>
+
+<input type="number" step="any" name="ph" placeholder="pH Value" required>
+
+<input type="number" step="any" name="rainfall" placeholder="Rainfall (mm)" required>
+
+</div>
+
+<button type="submit">
+<i class="fas fa-magnifying-glass"></i>
+Predict Crop
+</button>
+
+</form>
+
+{% if prediction_text %}
+<div class="result-card">
+<h3>Prediction Result</h3>
+<p>{{ prediction_text }}</p>
+</div>
+{% endif %}
+
+</div>
+
+</section>
+
+<footer>
+
+<h2><strong>OptiCrop</strong></h2>
+<h4>Developed by</h4>
+<p>
+Venkata Sudha Rani Konakalla <br> Artificial Intelligence and Machine Learning
+</p>
+
+</footer>
+
+</body>
+</html>
